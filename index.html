@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok authorization</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 60px auto; padding: 0 20px; color: #111; }
+  code, pre { background: #f4f4f5; border-radius: 8px; padding: 2px 6px; }
+  pre { padding: 16px; white-space: pre-wrap; word-break: break-all; }
+  .ok { color: #067647; font-weight: 600; }
+  .err { color: #b42318; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>TikTok authorization</h1>
+<p id="status">Reading response…</p>
+<p>Copy the authorization <code>code</code> below and paste it into the terminal command.</p>
+<pre id="out"></pre>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code") || "";
+  var state = p.get("state") || "";
+  var error = p.get("error") || "";
+  var desc = p.get("error_description") || "";
+  var status = document.getElementById("status");
+  if (code) {
+    status.className = "ok";
+    status.textContent = "Authorized. Copy the code below.";
+  } else if (error) {
+    status.className = "err";
+    status.textContent = "Authorization failed: " + error;
+  } else {
+    status.className = "err";
+    status.textContent = "No code in the URL.";
+  }
+  document.getElementById("out").textContent =
+    "code=" + code + "\nstate=" + state + "\nerror=" + error + "\ndescription=" + desc;
+})();
+</script>
+</body>
+</html>
